@@ -72,7 +72,7 @@ footer{color:var(--sub);font-size:13px;text-align:center;padding:20px 16px 40px;
 </section>
 
 <main>
-  <h2 id="get">앱으로 받기 <span class="note">지금 판 1.0.7 (2026-11-18)</span></h2>
+  <h2 id="get">앱으로 받기 <span class="note">지금 판 1.0.8 (2026-11-28)</span></h2>
   <div class="grid">
     <div class="card" data-os="win">
       <span class="mine-tag">이 컴퓨터</span>
@@ -108,8 +108,8 @@ footer{color:var(--sub);font-size:13px;text-align:center;padding:20px 16px 40px;
   </div>
 
   <details class="news" open>
-    <summary>1.0.7에서 바뀐 것</summary>
-    <ul><li>알림 창: 새로 생긴 「기본 요소」가 어디에 있는지 알려 줘요 (왼쪽 「공통」 → 맨 위)</li><li>[「공통」 칸 열어 보기] · [하루 동안 보지 않기] · [다시 보지 않기]</li></ul>
+    <summary>1.0.8에서 바뀐 것</summary>
+    <ul><li>새 「측정」 칸: 길이·각도·점과 직선 사이 거리·넓이와 둘레·좌표를 재고, 원하면 그림에 넣기 (정확한 값 3√2·9π·π/3 또는 소수)</li><li>넣는 모양을 그림으로 보고 고르기 — 길이 글자는 바깥 또는 선을 끊고 가운데에</li><li>「선」 칸 16가지: 중선·높이·연장선·지름·선분 n등분·원 위의 점에서의 접선, 작도선도 함께</li><li>삼각형의 무게중심·내심·외심·수심, 외접원·내접원, 평행사변형, 내분점·외분점, 선대칭·점대칭·회전한 점, 같은 각 표시</li><li>크기가 주어진 각은 끌어도 각도 그대로 길이만, 틀로 넣은 삼각형·정다각형은 꼭짓점을 하나씩 끌 수 있어요</li></ul>
   </details>
   <details>
     <summary>예전 주소(runedaeg.github.io)에서 그리던 그림 옮기기</summary>
@@ -127,12 +127,12 @@ footer{color:var(--sub);font-size:13px;text-align:center;padding:20px 16px 40px;
 </main>
 <div id="newsPop" class="pop" role="dialog" aria-modal="true" aria-labelledby="newsTitle" hidden>
   <div class="pop-box">
-    <h3 id="newsTitle">새 판 1.0.7 소식 <small>2026-11-18</small></h3>
+    <h3 id="newsTitle">새 판 1.0.8 소식 <small>2026-11-28</small></h3>
     <ul></ul>
     <div class="pop-row"><a href="/updates.html">업데이트 정리 전체 보기</a><a class="btn p" href="/app/">그림판 열기</a><button type="button" class="btn ok">확인</button></div>
   </div>
 </div>
-<footer><a href="/guide/">사용 설명서</a> · <a href="/guide/gyeokmulchiji-manual.pdf">PDF</a> · <a href="/updates.html">업데이트 정리</a><br>격물치지 1.0.7 · 무료 · 가입 없음 · 그림은 쓰는 기기에만 저장돼요</footer>
+<footer><a href="/guide/">사용 설명서</a> · <a href="/guide/gyeokmulchiji-manual.pdf">PDF</a> · <a href="/updates.html">업데이트 정리</a><br>격물치지 1.0.8 · 무료 · 가입 없음 · 그림은 쓰는 기기에만 저장돼요</footer>
 <script>
 // 이 기기에 맞는 칸을 먼저 (윈도우·맥·안드로이드·아이폰)
 (function () {
@@ -152,10 +152,10 @@ footer{color:var(--sub);font-size:13px;text-align:center;padding:20px 16px 40px;
   // 새 판 소식 창 (2026-11-10 사용자 "업데이트 내용 정리해서 … 원래 사이트에 팝업으로"): 판마다 한 번
   var seen = ''; try { seen = localStorage.getItem('jakdo:landNews') || ''; } catch (e) {}
   var ul = document.querySelector('details.news ul');
-  if (seen !== '1.0.7' && ul && ul.children.length) {
+  if (seen !== '1.0.8' && ul && ul.children.length) {
     var pop = document.getElementById('newsPop');
     pop.querySelector('ul').innerHTML = ul.innerHTML;
-    var close = function () { pop.hidden = true; try { localStorage.setItem('jakdo:landNews', '1.0.7'); } catch (e) {} };
+    var close = function () { pop.hidden = true; try { localStorage.setItem('jakdo:landNews', '1.0.8'); } catch (e) {} };
     pop.querySelector('.ok').addEventListener('click', close);
     pop.addEventListener('click', function (e) { if (e.target === pop) close(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) close(); });
