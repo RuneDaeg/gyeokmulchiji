@@ -44,7 +44,7 @@ h2 small { font-weight: 400; color: var(--ink-2); font-size: 14px; margin-left: 
 footer { margin-top: 40px; color: var(--ink-2); font-size: 13px; border-top: 1px solid var(--line); padding-top: 16px; }
 @media (max-width: 520px) { header h1 { font-size: 23px; } .items li { grid-template-columns: 1fr; } .tag { grid-row: auto; justify-self: start; } .how { grid-column: 1; } }
 @media print { .filter { display: none; } body { background: #fff; } }
-.tag.v11 { background: var(--ink-2); }
+.tag.v11 { background: #1f5fa8; }
 .soon { margin: 0 0 12px; padding: 12px 14px; border: 1px dashed var(--ink-2); border-radius: 10px; }
 </style>
 </head>
@@ -52,13 +52,13 @@ footer { margin-top: 40px; color: var(--ink-2); font-size: 13px; border-top: 1px
 <div class="wrap">
   <header>
     <h1>격물치지 업데이트 정리</h1>
-    <p>베타테스트 1판(2026년 10월 14일)부터 1.0.9(12월 27일)까지 바뀐 점 · 준비 중인 1.1 미리 보기</p>
+    <p>베타테스트 1판(2026년 10월 14일)부터 1.1(12월 28일)까지 바뀐 점</p>
   </header>
 
   <section class="stats" aria-label="한눈에">
-    <div class="stat"><span>그림 틀 (합본)</span><b>12,642개</b><span class="up">베타 1판 5,092개 → +7,550개</span></div>
+    <div class="stat"><span>그림 틀 (합본)</span><b>43,404개</b><span class="up">1.0.9 13,063개 → +30,341개</span></div>
     <div class="stat"><span>과목</span><b>+ 3 갈래</b><span>국어 · 영어 · 제2외국어 9개 언어</span></div>
-    <div class="stat"><span>격물판 · 치지판</span><b>4,869 · 7,920개</b><span>판마다 자기 과목 그림만</span></div>
+    <div class="stat"><span>격물판 · 치지판</span><b>19,878 · 23,885개</b><span>판마다 자기 과목 그림만</span></div>
     <div class="stat"><span>베타 5 새 기능</span><b>학습지 · 탭 · AI 풀이</b><span>중국어·일본어 입력, 저작권 안내</span></div>
   </section>
 
@@ -81,12 +81,12 @@ footer { margin-top: 40px; color: var(--ink-2); font-size: 13px; border-top: 1px
     <li><strong>1.0.7</strong>11월 18일 · 알림 창 「새로 생긴 기본 요소」 (하루 동안·다시 보지 않기)</li>
     <li><strong>1.0.8</strong>11월 28일 · 측정 칸, 선 16가지, 삼각형의 중심·외접원·내접원, 꼭짓점 끌기</li>
     <li><strong>1.0.9</strong>12월 27일 · 지도에 점만 찍기, 기호 끌어 옮기기, 거리표 바로잡기</li>
-    <li><strong>1.1 (준비 중)</strong>찾기와 묶어 보기, 수학·과학 그림 약 1만 4천 장 추가</li>
+    <li><strong>1.1</strong>12월 28일 · 그림 3만 장 추가(모두 43,404장), 묶어 보기, 다른 이름으로 찾기</li>
   </ul>
 
   <nav class="filter" aria-label="판 고르기">
     <button type="button" data-v="all" aria-pressed="true">전체</button>
-    <button type="button" data-v="v11" aria-pressed="false">준비 중인 1.1</button>
+    <button type="button" data-v="v11" aria-pressed="false">1.1에서</button>
     <button type="button" data-v="v2" aria-pressed="false">베타 2에서</button>
     <button type="button" data-v="v3" aria-pressed="false">베타 3에서</button>
     <button type="button" data-v="v4" aria-pressed="false">베타 4에서</button>
@@ -107,16 +107,20 @@ footer { margin-top: 40px; color: var(--ink-2); font-size: 13px; border-top: 1px
     <span class="count" id="count"></span>
   </nav>
 
-  <h2>1.1 미리 보기<small>준비 중 · 아직 그림판에는 없어요</small></h2>
+  <h2>1.1<small>12월 28일 · 그림 3만 장 · 묶어 보기 · 새 찾기</small></h2>
   <p class="soon"><b>지금 쓰시는 판은 1.0.9예요.</b> 아래는 만들어 점검하고 있는 내용이고, 점검이 끝나면 새 판으로 나옵니다. 나올 때 조금 달라질 수 있어요.</p>
   <ul class="items">
-    <li data-v="v11"><span class="tag v11">1.1 준비 중</span><b>비슷한 그림 묶어 보기</b><p>숫자나 조건만 다른 비슷한 그림은 대표 하나와 「변형 n개」로 접혀요. 누르면 바로 아래에 펼쳐져요.</p><span class="how">왼쪽 그림 목록</span></li>
-    <li data-v="v11"><span class="tag v11">1.1 준비 중</span><b>다른 이름으로도 찾기</b><p>「토크」를 치면 돌림힘, 「원통」을 치면 원기둥이 나와요. 백지도 · 콘덴서 · 카톡 같은 말도 알아들어요.</p></li>
-    <li data-v="v11"><span class="tag v11">1.1 준비 중</span><b>작은 그림을 보고 고르기</b><p>찾기 창에 그림이 함께 나와요. → 키로 변형을 펼치고 Enter로 바로 넣어요.</p><span class="how">Ctrl + K</span></li>
-    <li data-v="v11"><span class="tag v11">1.1 준비 중</span><b>수학 그림 6,356장 더함</b><p>함수 · 미적분, 도형 · 좌표 · 통계의 값을 바꾼 그림과 새 주제: 쪽매맞춤 · 종이접기 · 체바와 메넬라우스 정리 · 정십이면체와 정이십면체 · 복소평면 · 신뢰구간.</p></li>
-    <li data-v="v11"><span class="tag v11">1.1 준비 중</span><b>과학 그림 약 8천 장 더함</b><p>물리(계산한 전기력선 · 케플러 궤도 · 트랜지스터), 화학(벤젠과 이성질체 · 결정 구조 · 증류탑), 생명과학(캘빈 회로 · 전기 영동 · 유전자 재조합), 지구과학(단층 · 표층 해류 · 외계 행성 · 허블 법칙).</p></li>
-    <li data-v="v11"><span class="tag v11">1.1 준비 중</span><b>바로잡음: 막대그래프의 꺾은선</b><p>막대그래프에 함께 넣은 꺾은선이 저장한 뒤 사라지던 결함을 고쳤어요.</p></li>
-    <li data-v="v11"><span class="tag v11">1.1 준비 중</span><b>바로잡음: 전선 기호와 온대 저기압</b><p>온난 · 폐색 · 정체 전선의 반원이 반대쪽에 그려지던 것과, 「온대 저기압과 전선」의 등압선 숫자가 서로 바뀌어 있던 것을 고쳤어요. <b>지금 판(1.0.9)에서 이 그림을 쓰실 때는 방향과 숫자를 확인해 주세요.</b></p></li>
+    <li data-v="v11"><span class="tag v11">1.1</span><b>비슷한 그림 묶어 보기</b><p>숫자나 조건만 다른 비슷한 그림은 대표 하나와 「변형 n개」로 접혀요. 누르면 바로 아래에 펼쳐져요.</p><span class="how">왼쪽 그림 목록</span></li>
+    <li data-v="v11"><span class="tag v11">1.1</span><b>다른 이름으로도 찾기</b><p>「토크」를 치면 돌림힘, 「원통」을 치면 원기둥이 나와요. 백지도 · 콘덴서 · 카톡 같은 말도 알아들어요.</p></li>
+    <li data-v="v11"><span class="tag v11">1.1</span><b>작은 그림을 보고 고르기</b><p>찾기 창에 그림이 함께 나와요. → 키로 변형을 펼치고 Enter로 바로 넣어요.</p><span class="how">Ctrl + K</span></li>
+    <li data-v="v11"><span class="tag v11">1.1</span><b>수학 그림 6,356장 더함</b><p>함수 · 미적분, 도형 · 좌표 · 통계의 값을 바꾼 그림과 새 주제: 쪽매맞춤 · 종이접기 · 체바와 메넬라우스 정리 · 정십이면체와 정이십면체 · 복소평면 · 신뢰구간.</p></li>
+    <li data-v="v11"><span class="tag v11">1.1</span><b>과학 그림 8,255장 더함</b><p>물리(계산한 전기력선 · 케플러 궤도 · 트랜지스터), 화학(벤젠과 이성질체 · 결정 구조 · 증류탑), 생명과학(캘빈 회로 · 전기 영동 · 유전자 재조합), 지구과학(단층 · 표층 해류 · 외계 행성 · 허블 법칙).</p></li>
+    <li data-v="v11"><span class="tag v11">1.1</span><b>사회 · 역사 그림 9,891장 더함</b><p>경제(수요와 공급 · 관세 · 비교 우위), 지리(기후 그래프 · 지형 단면), 사회 · 문화, 정치와 법, 한국사 · 세계사(연표 · 역사 지도), 윤리(사상가 비교표). 지어낸 통계에는 「가상 자료」라고 적었어요.</p></li>
+    <li data-v="v11"><span class="tag v11">1.1</span><b>국어 · 영어 · 제2외국어 그림 5,839장 더함</b><p>국어(음운 변동 · 형태소 분석 · 글 개요), 영어(도표 · 상품 비교표 · 길 찾기), 제2외국어 9개 언어(시계 · 달력 · 메뉴판 · 지도).</p></li>
+    <li data-v="v11"><span class="tag v11">1.1</span><b>가로 막대그래프: 막대 나란히</b><p>두 해나 두 집단의 막대를 쌓지 않고 위아래로 나란히 세워요. 전에 저장한 그래프에도 쓸 수 있어요.</p><span class="how">가로 막대그래프를 고르고 속성 창 → 막대 나란히 (쌓지 않기)</span></li>
+    <li data-v="v11"><span class="tag v11">1.1</span><b>바로잡음: 영어 가로 막대그래프 6종</b><p>두 막대가 이어 붙어 합친 값처럼 보이던 것을 나란히 세웠어요(화면 사용 시간 · 음악 장르 · 여행 목적 · 재활용률 · 봉사 활동 · 희망 직업). <b>전에 넣어 쓰신 그래프는 저절로 바뀌지 않으니 새로 넣어 주세요.</b></p></li>
+    <li data-v="v11"><span class="tag v11">1.1</span><b>바로잡음: 막대그래프의 꺾은선</b><p>막대그래프에 함께 넣은 꺾은선이 저장한 뒤 사라지던 결함을 고쳤어요.</p></li>
+    <li data-v="v11"><span class="tag v11">1.1</span><b>바로잡음: 전선 기호와 온대 저기압</b><p>온난 · 폐색 · 정체 전선의 반원이 반대쪽에 그려지던 것과, 「온대 저기압과 전선」의 등압선 숫자가 서로 바뀌어 있던 것을 고쳤어요. 전에 저장한 전선도 바른 방향으로 바뀌어요. <b>다만 「방향 바꾸기」를 눌러 두신 전선은 거꾸로 보일 수 있으니 확인해 주세요. 1.0.9까지 시험지에 넣은 전선과 온대 저기압 그림도 한번 살펴봐 주세요.</b></p></li>
   </ul>
 
   <h2>1.0.9<small>12월 27일 · 지도 점 · 선생님 의견 반영</small></h2>
