@@ -35,7 +35,7 @@ h2 small { font-weight: 400; color: var(--ink-2); font-size: 14px; margin-left: 
 .items li { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; }
 .items li[hidden] { display: none; }
 .tag { grid-row: span 2; align-self: start; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 6px; white-space: nowrap; color: #fff; }
-.tag.v2 { background: var(--b2); } .tag.v3 { background: var(--b3); } .tag.v4 { background: var(--b4); } .tag.v5 { background: var(--b5); } .tag.v6 { background: var(--b6); } .tag.v7 { background: var(--b7); } .tag.v8 { background: var(--b8); } .tag.v10 { background: #c8321f; } .tag.v101 { background: #2743c4; } .tag.v102 { background: #2f7d5b; } .tag.v103 { background: #b25d12; } .tag.v104 { background: #8a2fb5; } .tag.v105 { background: #0f7c8c; } .tag.v106 { background: #6b5a00; } .tag.v107 { background: #3a5f1a; } .tag.v108 { background: #9c2f4f; }
+.tag.v2 { background: var(--b2); } .tag.v3 { background: var(--b3); } .tag.v4 { background: var(--b4); } .tag.v5 { background: var(--b5); } .tag.v6 { background: var(--b6); } .tag.v7 { background: var(--b7); } .tag.v8 { background: var(--b8); } .tag.v10 { background: #c8321f; } .tag.v101 { background: #2743c4; } .tag.v102 { background: #2f7d5b; } .tag.v103 { background: #b25d12; } .tag.v104 { background: #8a2fb5; } .tag.v105 { background: #0f7c8c; } .tag.v106 { background: #6b5a00; } .tag.v107 { background: #3a5f1a; } .tag.v108 { background: #9c2f4f; } .tag.v109 { background: #2f7d5b; } .ask { display: inline-block; margin-right: 6px; padding: 0 8px; border-radius: 99px; background: var(--b2); color: #fff; font-size: 12px; } .thanks { background: var(--card); border: 2px solid var(--b2); border-radius: 10px; padding: 12px 14px; margin: 0 0 10px; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tag { color: #111; } }
 .items b { font-size: 15.5px; }
 .items p { margin: 0; color: var(--ink-2); font-size: 14px; }
@@ -50,7 +50,7 @@ footer { margin-top: 40px; color: var(--ink-2); font-size: 13px; border-top: 1px
 <div class="wrap">
   <header>
     <h1>격물치지 업데이트 정리</h1>
-    <p>베타테스트 1판(2026년 10월 14일)부터 1.0.8(11월 28일)까지 바뀐 점</p>
+    <p>베타테스트 1판(2026년 10월 14일)부터 1.0.9(12월 27일)까지 바뀐 점</p>
   </header>
 
   <section class="stats" aria-label="한눈에">
@@ -78,6 +78,7 @@ footer { margin-top: 40px; color: var(--ink-2); font-size: 13px; border-top: 1px
     <li><strong>1.0.6</strong>11월 18일 · 켜자마자 새 판 확인·저절로 설치, 앱 안에서 이번 판 소식</li>
     <li><strong>1.0.7</strong>11월 18일 · 알림 창 「새로 생긴 기본 요소」 (하루 동안·다시 보지 않기)</li>
     <li><strong>1.0.8</strong>11월 28일 · 측정 칸, 선 16가지, 삼각형의 중심·외접원·내접원, 꼭짓점 끌기</li>
+    <li><strong>1.0.9</strong>12월 27일 · 지도에 점만 찍기, 기호 끌어 옮기기, 거리표 바로잡기</li>
   </ul>
 
   <nav class="filter" aria-label="판 고르기">
@@ -97,9 +98,21 @@ footer { margin-top: 40px; color: var(--ink-2); font-size: 13px; border-top: 1px
     <button type="button" data-v="v105" aria-pressed="false">1.0.5에서</button>
     <button type="button" data-v="v106" aria-pressed="false">1.0.6에서</button>
     <button type="button" data-v="v107" aria-pressed="false">1.0.7에서</button>
+    <button type="button" data-v="v109" aria-pressed="false">1.0.9에서</button>
     <button type="button" data-v="v108" aria-pressed="false">1.0.8에서</button>
     <span class="count" id="count"></span>
   </nav>
+
+  <h2>1.0.9<small>12월 27일 · 지도 점 · 선생님 의견 반영</small></h2>
+  <p class="thanks">「요청 반영」 두 가지는 지리 선생님께서 보내 주신 의견으로 나아졌어요. 소중한 의견 고맙습니다!</p>
+  <ul class="items">
+    <li data-v="v109"><span class="tag v109">1.0.9</span><b><span class="ask">요청 반영</span>지도에 기호 없이 점만 찍기</b><p>글자 없이 점만 찍어, 지역 경계가 가려지지 않아요. 이미 찍은 점도 [점만]을 누르면 기호만 사라져요.</p><span class="how">지도를 고르고 오른쪽 「장소 골라 점 찍기」 → 기호 없이 점만</span></li>
+    <li data-v="v109"><span class="tag v109">1.0.9</span><b><span class="ask">요청 반영</span>기호를 끌어 원하는 곳으로</b><p>A · (가) 같은 기호 옆 마름모를 끌면 상하좌우가 아니라 아무 데나 놓을 수 있어요. [제자리]를 누르면 점 옆으로 돌아와요.</p></li>
+    <li data-v="v109"><span class="tag v109">1.0.9</span><b>목록에 없는 곳에 점 놓기 · 점 모양</b><p>지도 가운데에 점을 놓고 끌어서 옮겨요. 점 모양은 ● ○ ■ ★ × 가운데 골라요. 「찍은 점」 목록에서 하나씩 고치고 지워요.</p></li>
+    <li data-v="v109"><span class="tag v109">1.0.9</span><b>바로잡음: 도시 간 직선거리 계단표</b><p>표 3개에 실제와 다른 거리가 적혀 있어 실제 거리(10 km 단위)로 고쳤어요. <b>전에 넣어 쓰신 표는 저절로 바뀌지 않으니 새로 넣어 주세요.</b></p></li>
+    <li data-v="v109"><span class="tag v109">1.0.9</span><b>바로잡음: 지리 그래프 13개</b><p>목록에서 본 것과 다른 값으로 들어가던 방사형 · 산점도 · 막대 · 꺾은선 그래프를 고쳤어요.</p></li>
+    <li data-v="v109"><span class="tag v109">1.0.9</span><b>바로잡음: 내보낸 그림의 글꼴</b><p>가계도 범례처럼 그림이 스스로 써 넣는 글자는, 넣자마자 내보내면 다른 글꼴로 나갈 수 있었어요. 이제 글꼴을 기다렸다가 내보내요.</p></li>
+  </ul>
 
   <h2>1.0.8<small>11월 28일 · 측정 · 선 · 삼각형의 중심</small></h2>
   <ul class="items">
