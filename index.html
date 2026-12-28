@@ -17,9 +17,10 @@ var GM = { url: 'https://zkbniryzkiuaagaronrk.supabase.co/functions/v1/gyeokmul-
 GM.on = !!GM.url && !!window.fetch && (location.hostname === 'draw.mathmckay.kr' || !!window.GM_COUNT_TEST);
 if (GM.on) {
   var day = new Date().toDateString(), first = true;
-  try { first = localStorage.getItem('jakdo:visitDay') !== day; } catch (e) {}
-  GM.first = GM.hit(first ? 'visit' : '').then(function (n) { try { if (first) localStorage.setItem('jakdo:visitDay', day); } catch (e) {} return n; });
-  GM.first.catch(function () {});
+  // 표시를 먼저 남긴다: 바로 그림판으로 넘어가도 두 번 세지 않게 (못 셌으면 지운다)
+  try { first = localStorage.getItem('jakdo:visitDay') !== day; if (first) localStorage.setItem('jakdo:visitDay', day); } catch (e) {}
+  GM.first = GM.hit(first ? 'visit' : '');
+  GM.first.catch(function () { try { if (first) localStorage.removeItem('jakdo:visitDay'); } catch (e) {} });
 }
 // 다음부터 바로 그림판 (2026-11-04): 켜 두었고 주소에 #가 없으면 소개를 건너뛴다
 try { if (localStorage.getItem('jakdo:landSkip') === 'true' && !location.hash) location.replace('/app/'); } catch (e) {}
