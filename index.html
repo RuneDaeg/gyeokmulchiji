@@ -70,19 +70,24 @@ summary{cursor:pointer;font-weight:bold}
 .news li{margin:2px 0}
 .ask{display:inline-block;margin-right:6px;padding:0 7px;border-radius:99px;background:#2f7d5b;color:#fff;font-size:12px}
 .thanks{margin:8px 0 14px;padding:10px 12px;border-radius:8px;background:rgba(47,125,91,.13);font-size:15px}
-.counts{position:absolute;top:10px;right:12px;margin:0;padding:3px 12px;border-radius:99px;background:rgba(13,24,48,.88);color:#e9edf7;font-size:13px;line-height:1.6;white-space:nowrap}
-.counts b{color:#fff}
+.counts{position:absolute;top:12px;right:14px;margin:0;padding:6px 16px;border-radius:12px;background:rgba(13,24,48,.92);color:#c9d2e6;font-size:13px;line-height:1.35;white-space:nowrap;display:flex;gap:18px;text-align:center;box-shadow:0 4px 14px rgba(13,24,48,.25)}
+.counts span{display:block}
+.counts b{display:block;color:#fff;font-size:22px;font-variant-numeric:tabular-nums}
+.counts b.up{animation:cntUp .5s ease-out}
+@keyframes cntUp{40%{transform:translateY(-4px) scale(1.18);color:#ffd166}}
+@media (max-width:640px){.counts{top:6px;right:8px;padding:3px 12px;gap:14px;font-size:12px}.counts span{display:flex;gap:5px;align-items:baseline}.counts b{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.counts b.up{animation:none}}
 .counts[hidden]{display:none}
 footer{color:var(--sub);font-size:13px;text-align:center;padding:20px 16px 40px;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
 <section class="hero">
-  <p class="counts" id="counts" hidden>방문 <b data-k="visit"></b> · 다운로드 <b data-k="download"></b></p>
+  <p class="counts" id="counts" hidden><span>방문 <b data-k="visit"></b></span><span>다운로드 <b data-k="download"></b></span></p>
   <div class="plaque">
     <h1>格物致知<small>격물치지 · GYEOKMUL CHIJI</small></h1>
     <p class="tag">전과목 교과용 그림 그리기</p>
-    <p class="lead">시험지·학습지 그림을 고르고 고치고 바로 붙여 넣기 · 그림 틀 13,000여 개 · 무료 · 가입 없음</p>
+    <p class="lead">시험지·학습지 그림을 고르고 고치고 바로 붙여 넣기 · 그림 틀 43,000여 개 · 무료 · 가입 없음</p>
   </div><br>
   <a class="go" href="/app/">웹에서 바로 쓰기 ›</a><br>
   <label class="skip"><input type="checkbox" id="skip"> 다음부터 바로 그림판 열기</label>
@@ -163,9 +168,23 @@ footer{color:var(--sub);font-size:13px;text-align:center;padding:20px 16px 40px;
   sk.addEventListener('change', function () { try { localStorage.setItem('jakdo:landSkip', sk.checked ? 'true' : 'false'); } catch (e) {} });
   // 오른쪽 위 방문·다운로드 수: 읽지 못하면 아예 보이지 않는다
   if (GM.on) {
+    // 숫자는 앞의 값(처음엔 0)에서 올라간다 (2026-12-28 사용자 "카운트가 올라가는 형식으로"). 소식 창이 떠 있으면 닫은 뒤에
+    var roll = function (b, to) {
+      var from = +b.dataset.v || 0, t0 = 0, ms = Math.min(1600, 500 + Math.abs(to - from) * 60), put = function (v) { b.textContent = v.toLocaleString('ko-KR'); };
+      b.dataset.v = to; b.classList.remove('up');
+      if (from === to || (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches)) return put(to);
+      put(from);
+      requestAnimationFrame(function step(t) {
+        if (+b.dataset.v !== to) return; // 그사이 새 값이 왔다
+        t0 = t0 || t; var p = Math.min(1, (t - t0) / ms); put(Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) requestAnimationFrame(step); else b.classList.add('up');
+      });
+    };
     var show = function (n) {
       var box = document.getElementById('counts'); if (!n || typeof n.visit !== 'number' || typeof n.download !== 'number') return;
-      box.querySelectorAll('b').forEach(function (b) { b.textContent = n[b.dataset.k].toLocaleString('ko-KR'); }); box.hidden = false;
+      var pop = document.getElementById('newsPop'), go = function () { box.hidden = false; box.querySelectorAll('b').forEach(function (b) { roll(b, n[b.dataset.k]); }); };
+      if (pop.hidden || !window.MutationObserver) return go();
+      new MutationObserver(function (_, o) { if (pop.hidden) { o.disconnect(); go(); } }).observe(pop, { attributes: true, attributeFilter: ['hidden'] });
     };
     GM.first.then(show).catch(function () {});
     document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('.card a.btn[href*="/download/"]'); if (a) GM.hit('download').then(show).catch(function () {}); });
