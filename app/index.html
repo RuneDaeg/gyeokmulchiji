@@ -1,6 +1,42 @@
 <!doctype html>
 <html lang="ko">
-<head><script data-visit>(function(){var K='jakdo:visitDay',d=new Date().toDateString(),me=document.currentScript;if(me)me.remove();if(location.hostname!=='draw.mathmckay.kr'&&!window.GM_COUNT_TEST)return;try{if(localStorage.getItem(K)===d)return;localStorage.setItem(K,d)}catch(e){return}fetch('https://zkbniryzkiuaagaronrk.supabase.co/functions/v1/gyeokmul-count?k=visit',{method:'POST',keepalive:true,credentials:'omit'}).then(function(r){if(!r.ok)throw 0}).catch(function(){try{localStorage.removeItem(K)}catch(e){}})})()</script>
+<head><script data-visit>(function () {
+  var K = 'jakdo:visitDay', day = new Date().toDateString(), me = document.currentScript, SHOW = '1' === '1', first = false;
+  if (me) me.remove(); // 그림판이 만드는 학생용 웹페이지에 딸려 가지 않게
+  if (location.hostname !== 'draw.mathmckay.kr' && !window.GM_COUNT_TEST) return;
+  try { first = localStorage.getItem(K) !== day; if (first) localStorage.setItem(K, day); } catch (e) { /* 저장을 막아 둔 브라우저는 세지 않고 읽기만 */ }
+  if (!first && !SHOW) return;
+  var got = fetch('https://zkbniryzkiuaagaronrk.supabase.co/functions/v1/gyeokmul-count' + (first ? '?k=visit' : ''), { method: first ? 'POST' : 'GET', keepalive: first, credentials: 'omit' }).then(function (r) { if (!r.ok) throw 0; return r.json(); });
+  got.catch(function () { try { if (first) localStorage.removeItem(K); } catch (e) { /* 다음에 */ } });
+  if (!SHOW) return;
+  var ready = new Promise(function (ok) { if (document.readyState === 'complete') ok(); else addEventListener('load', function () { ok(); }); });
+  Promise.all([got, ready]).then(function (a) {
+    var n = a[0], bar = document.querySelector('.topbar .exportbar');
+    if (!bar || (window.J && window.J.viewOnly) || ['visit', 'visitToday', 'download', 'downloadToday'].some(function (k) { return typeof n[k] !== 'number'; })) return;
+    var css = document.createElement('style');
+    css.textContent = '.gm-counts{flex:none;display:grid;grid-template-columns:repeat(5,auto);align-items:baseline;gap:1px 6px;margin:0 4px;font-size:11px;line-height:1.35;white-space:nowrap;color:#9fb0d0}.gm-counts b{min-width:1.2em;text-align:right;font-size:13px;color:#fff;font-variant-numeric:tabular-nums}.gm-counts i{font-style:normal;font-size:10px;letter-spacing:.04em}.gm-counts.no{display:none}.topbar.gm-tight .tb.search{width:auto;min-width:0;flex:0 1 auto}.topbar.gm-tight .tb.search kbd{display:none}.gm-counts.gate-counts{position:fixed;top:12px;right:14px;z-index:5;margin:0;padding:7px 14px;border-radius:12px;background:rgba(13,24,48,.92);box-shadow:0 4px 14px rgba(13,24,48,.25);font-size:13px;gap:1px 8px}.gate-counts b{font-size:17px}.gate-counts i{font-size:11px}@media(max-width:1060px){.gm-counts.gate-counts{top:auto;pointer-events:none;left:0;right:0;bottom:0;border-radius:0;padding:4px 6px;display:flex;justify-content:center;gap:5px;font-size:11px;box-shadow:none}.gate-counts b{font-size:12px;min-width:0}.gate-counts i{font-size:9.5px}.gate-counts span+i~span{margin-left:8px}.gate-chiji{padding-bottom:30px}}';
+    document.head.append(css);
+    var still = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+    var roll = function (b, to) {
+      if (still || !to) { b.textContent = to.toLocaleString(); return; }
+      var t0 = 0; b.textContent = '0';
+      requestAnimationFrame(function step(t) { t0 = t0 || t; var p = Math.min(1, (t - t0) / 1200); b.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))).toLocaleString(); if (p < 1) requestAnimationFrame(step); });
+    };
+    var make = function (cls) {
+      var d = document.createElement('div'), add = function (tag, t) { var e = document.createElement(tag); e.textContent = t; d.append(e); return e; };
+      d.className = 'gm-counts' + cls; d.title = '이 사이트의 방문자 수와 다운로드 수 (TODAY 오늘 · TOTAL 전체)';
+      [['방문', 'visit'], ['다운로드', 'download']].forEach(function (x) { add('span', x[0]); add('i', 'TODAY'); roll(add('b', ''), n[x[1] + 'Today']); add('i', 'TOTAL'); roll(add('b', ''), n[x[1]]); });
+      return d;
+    };
+    var box = make('');
+    bar.before(box);
+    var gate = function () { var g = document.getElementById('gate'); if (g && !g.querySelector('.gate-counts')) g.append(make(' gate-counts')); };
+    gate(); new MutationObserver(gate).observe(document.body, { childList: true });
+    var top = bar.parentElement, over = function () { return top.scrollWidth > top.clientWidth + 1 || bar.getBoundingClientRect().right > top.getBoundingClientRect().right - 5; }, fit = function () { box.classList.remove('no'); top.classList.remove('gm-tight'); if (!over()) return; top.classList.add('gm-tight'); if (over()) { box.classList.add('no'); top.classList.remove('gm-tight'); } };
+    fit(); setTimeout(fit, 1500); addEventListener('resize', fit);
+  }).catch(function () {});
+})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>격물치지 GYEOKMUL CHIJI — 전과목 교과용 그림 그리기</title>
