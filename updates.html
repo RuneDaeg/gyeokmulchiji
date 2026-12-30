@@ -80,6 +80,7 @@ h2 small { font-weight: 400; color: var(--ink-2); font-size: 14px; margin-left: 
 footer { margin-top: 40px; color: var(--ink-2); font-size: 13px; border-top: 1px solid var(--line); padding-top: 16px; }
 @media (max-width: 520px) { header h1 { font-size: 23px; } .items li { grid-template-columns: 1fr; } .tag { grid-row: auto; justify-self: start; } .how { grid-column: 1; } }
 @media print { .filter { display: none; } body { background: #fff; } }
+.tag.v13 { background: #0f6b5c; }
 .tag.v12 { background: #b0341f; }
 .tag.v11 { background: #1f5fa8; }
 .soon { margin: 0 0 12px; padding: 12px 14px; border: 1px dashed var(--ink-2); border-radius: 10px; }
@@ -89,62 +90,83 @@ footer { margin-top: 40px; color: var(--ink-2); font-size: 13px; border-top: 1px
 <div class="wrap">
   <header>
     <h1>격물치지 업데이트 정리</h1>
-    <p>베타테스트 1판(2026년 10월 14일)부터 1.2(12월 30일)까지 바뀐 점</p>
+    <p>베타테스트 1판(2026년 10월 14일)부터 1.3(12월 31일)까지 바뀐 점 · 새 판이 맨 앞에 나와요</p>
   </header>
 
   <section class="stats" aria-label="한눈에">
+    <div class="stat"><span>가장 새 판 (12월 31일)</span><b>1.3.0</b><span class="up">선생님 요청 반영 5가지 · 그래프 바로잡기</span></div>
     <div class="stat"><span>그림 틀 (합본)</span><b>43,404개</b><span class="up">1.0.9 13,063개 → +30,341개</span></div>
     <div class="stat"><span>과목</span><b>+ 3 갈래</b><span>국어 · 영어 · 제2외국어 9개 언어</span></div>
     <div class="stat"><span>격물판 · 치지판</span><b>19,878 · 23,885개</b><span>판마다 자기 과목 그림만</span></div>
-    <div class="stat"><span>베타 5 새 기능</span><b>학습지 · 탭 · AI 풀이</b><span>중국어·일본어 입력, 저작권 안내</span></div>
   </section>
 
-  <ul class="timeline" aria-label="베타 판 흐름">
-    <li><strong>베타 1</strong>10월 14일 · 첫 공개</li>
-    <li><strong>베타 2</strong>10월 15일 · 국어·영어·제2외국어, 편집 다듬기</li>
-    <li><strong>베타 3</strong>10월 17일 · 그림 1만 2천 개, 묶기·돌리기·표 편집기</li>
-    <li><strong>베타 4</strong>10월 17일 · 그래프 자료 표, 증감표 그래프</li>
-    <li><strong>베타 5</strong>10월 23일 · 학습지 고도화, 작업 탭, 범례, 병음·로마자 입력, AI 풀이, 저작권 정리</li>
-    <li><strong>베타 6</strong>10월 23일 · 중국어 그림 글꼴, 학생용 쉬운 말 풀이</li>
-    <li><strong>베타 7</strong>10월 28일 · 수식 모양 고르기·한글 수식 글꼴·내 스튜디오</li>
-    <li><strong>베타 8</strong>10월 28일 · 한글 수식 글꼴을 한글 수식 편집기 모양 그대로</li>
-    <li><strong>정식판 1.0</strong>11월 5일 · 새 주소 draw.mathmckay.kr, 윈도우·맥·안드로이드 앱, 새 판 저절로 받기</li>
-    <li><strong>1.0.1</strong>11월 10일 · 회전체 1회전 화살표, 회전체 견본, 다시 켜면 새 판 설치·새 판 소식</li>
-    <li><strong>1.0.2</strong>11월 11일 · 공통 › 기본 요소 84가지 (화살표·수학 표시·작도 도구·도형·자주 쓰는 꼴·작도 흔적)</li>
-    <li><strong>1.0.3</strong>11월 12일 · 회전체 만들기 애니메이션, 함수를 넣으면 회전체, 과목별 기본 요소 155가지</li>
-    <li><strong>1.0.4</strong>11월 12일 · 과목별 새 요소 106가지 (세포·별자리·유물·지도 기호·실험 기구·교정 부호)</li>
-    <li><strong>1.0.5</strong>11월 17일 · 과목별 새 요소 64가지 (측정 기구·기관 그림·등치선도·시차 지도·발음 기관)</li>
-    <li><strong>1.0.6</strong>11월 18일 · 켜자마자 새 판 확인·저절로 설치, 앱 안에서 이번 판 소식</li>
-    <li><strong>1.0.7</strong>11월 18일 · 알림 창 「새로 생긴 기본 요소」 (하루 동안·다시 보지 않기)</li>
-    <li><strong>1.0.8</strong>11월 28일 · 측정 칸, 선 16가지, 삼각형의 중심·외접원·내접원, 꼭짓점 끌기</li>
-    <li><strong>1.0.9</strong>12월 27일 · 지도에 점만 찍기, 기호 끌어 옮기기, 거리표 바로잡기</li>
-    <li><strong>1.1</strong>12월 28일 · 그림 3만 장 추가(모두 43,404장), 묶어 보기, 다른 이름으로 찾기 (1.1.1: 다시 켤 때 멈추던 것 고침)</li>
+  <ul class="timeline" aria-label="판 흐름 (새 판부터)">
+    <li><strong>1.3</strong>12월 31일 · 선생님 요청 반영 5가지, 틀린 그래프 바로잡기, 막대·꺾은선 함께, 과학도 단원으로 고르기, 새 사용 설명서</li>
     <li><strong>1.2</strong>12월 30일 · 문제판과 정답판, 숫자 세트, 돋보기, 단원으로 고르기, 파워포인트, 한글에서 틀리게 칠해지던 것 고침</li>
+    <li><strong>1.1</strong>12월 28일 · 그림 3만 장 추가(모두 43,404장), 묶어 보기, 다른 이름으로 찾기 (1.1.1: 다시 켤 때 멈추던 것 고침)</li>
+    <li><strong>1.0.9</strong>12월 27일 · 지도에 점만 찍기, 기호 끌어 옮기기, 거리표 바로잡기</li>
+    <li><strong>1.0.8</strong>11월 28일 · 측정 칸, 선 16가지, 삼각형의 중심·외접원·내접원, 꼭짓점 끌기</li>
+    <li><strong>1.0.7</strong>11월 18일 · 알림 창 「새로 생긴 기본 요소」 (하루 동안·다시 보지 않기)</li>
+    <li><strong>1.0.6</strong>11월 18일 · 켜자마자 새 판 확인·저절로 설치, 앱 안에서 이번 판 소식</li>
+    <li><strong>1.0.5</strong>11월 17일 · 과목별 새 요소 64가지 (측정 기구·기관 그림·등치선도·시차 지도·발음 기관)</li>
+    <li><strong>1.0.4</strong>11월 12일 · 과목별 새 요소 106가지 (세포·별자리·유물·지도 기호·실험 기구·교정 부호)</li>
+    <li><strong>1.0.3</strong>11월 12일 · 회전체 만들기 애니메이션, 함수를 넣으면 회전체, 과목별 기본 요소 155가지</li>
+    <li><strong>1.0.2</strong>11월 11일 · 공통 › 기본 요소 84가지 (화살표·수학 표시·작도 도구·도형·자주 쓰는 꼴·작도 흔적)</li>
+    <li><strong>1.0.1</strong>11월 10일 · 회전체 1회전 화살표, 회전체 견본, 다시 켜면 새 판 설치·새 판 소식</li>
+    <li><strong>정식판 1.0</strong>11월 5일 · 새 주소 draw.mathmckay.kr, 윈도우·맥·안드로이드 앱, 새 판 저절로 받기</li>
+    <li><strong>베타 8</strong>10월 28일 · 한글 수식 글꼴을 한글 수식 편집기 모양 그대로</li>
+    <li><strong>베타 7</strong>10월 28일 · 수식 모양 고르기·한글 수식 글꼴·내 스튜디오</li>
+    <li><strong>베타 6</strong>10월 23일 · 중국어 그림 글꼴, 학생용 쉬운 말 풀이</li>
+    <li><strong>베타 5</strong>10월 23일 · 학습지 고도화, 작업 탭, 범례, 병음·로마자 입력, AI 풀이, 저작권 정리</li>
+    <li><strong>베타 4</strong>10월 17일 · 그래프 자료 표, 증감표 그래프</li>
+    <li><strong>베타 3</strong>10월 17일 · 그림 1만 2천 개, 묶기·돌리기·표 편집기</li>
+    <li><strong>베타 2</strong>10월 15일 · 국어·영어·제2외국어, 편집 다듬기</li>
+    <li><strong>베타 1</strong>10월 14일 · 첫 공개</li>
   </ul>
 
   <nav class="filter" aria-label="판 고르기">
     <button type="button" data-v="all" aria-pressed="true">전체</button>
+    <button type="button" data-v="ask" aria-pressed="false">요청 반영</button>
+    <button type="button" data-v="v13" aria-pressed="false">1.3에서</button>
     <button type="button" data-v="v12" aria-pressed="false">1.2에서</button>
     <button type="button" data-v="v11" aria-pressed="false">1.1에서</button>
-    <button type="button" data-v="v2" aria-pressed="false">베타 2에서</button>
-    <button type="button" data-v="v3" aria-pressed="false">베타 3에서</button>
-    <button type="button" data-v="v4" aria-pressed="false">베타 4에서</button>
-    <button type="button" data-v="v5" aria-pressed="false">베타 5에서</button>
-    <button type="button" data-v="v6" aria-pressed="false">베타 6에서</button>
-    <button type="button" data-v="v7" aria-pressed="false">베타 7에서</button>
-    <button type="button" data-v="v8" aria-pressed="false">베타 8에서</button>
-    <button type="button" data-v="v10" aria-pressed="false">1.0에서</button>
-    <button type="button" data-v="v101" aria-pressed="false">1.0.1에서</button>
-    <button type="button" data-v="v102" aria-pressed="false">1.0.2에서</button>
-    <button type="button" data-v="v103" aria-pressed="false">1.0.3에서</button>
-    <button type="button" data-v="v104" aria-pressed="false">1.0.4에서</button>
-    <button type="button" data-v="v105" aria-pressed="false">1.0.5에서</button>
-    <button type="button" data-v="v106" aria-pressed="false">1.0.6에서</button>
-    <button type="button" data-v="v107" aria-pressed="false">1.0.7에서</button>
     <button type="button" data-v="v109" aria-pressed="false">1.0.9에서</button>
     <button type="button" data-v="v108" aria-pressed="false">1.0.8에서</button>
+    <button type="button" data-v="v107" aria-pressed="false">1.0.7에서</button>
+    <button type="button" data-v="v106" aria-pressed="false">1.0.6에서</button>
+    <button type="button" data-v="v105" aria-pressed="false">1.0.5에서</button>
+    <button type="button" data-v="v104" aria-pressed="false">1.0.4에서</button>
+    <button type="button" data-v="v103" aria-pressed="false">1.0.3에서</button>
+    <button type="button" data-v="v102" aria-pressed="false">1.0.2에서</button>
+    <button type="button" data-v="v101" aria-pressed="false">1.0.1에서</button>
+    <button type="button" data-v="v10" aria-pressed="false">1.0에서</button>
+    <button type="button" data-v="v8" aria-pressed="false">베타 8에서</button>
+    <button type="button" data-v="v7" aria-pressed="false">베타 7에서</button>
+    <button type="button" data-v="v6" aria-pressed="false">베타 6에서</button>
+    <button type="button" data-v="v5" aria-pressed="false">베타 5에서</button>
+    <button type="button" data-v="v4" aria-pressed="false">베타 4에서</button>
+    <button type="button" data-v="v3" aria-pressed="false">베타 3에서</button>
+    <button type="button" data-v="v2" aria-pressed="false">베타 2에서</button>
     <span class="count" id="count"></span>
   </nav>
+
+  <h2>1.3<small>12월 31일 · 선생님 요청 반영 · 그래프 바로잡기</small></h2>
+  <p class="thanks">「요청 반영」 다섯 가지는 지리 선생님께서 보내 주신 의견으로 나아졌어요. 소중한 의견 고맙습니다!</p>
+  <ul class="items">
+    <li data-v="v13"><span class="tag v13">1.3</span><b><span class="ask">요청 반영</span>바로잡음: 삼각 그래프</b><p>밑변 숫자의 좌우가 거꾸로 적혀 있던 것을 고쳤어요. 교과서처럼 이름을 변 옆에 쓰거나 화살표와 함께 쓰고, 한 항목이 50% 이상인 부분만 크게 볼 수도 있어요. <b>전에 넣어 쓰신 삼각 그래프는 확인하고 새로 넣어 주세요.</b></p><span class="how">삼각 그래프를 고르고 속성 창 → 이름 자리 · 보이는 범위</span></li>
+    <li data-v="v13"><span class="tag v13">1.3</span><b><span class="ask">요청 반영</span>완전한 빈칸</b><p>글자를 ㉠ 같은 기호 없이 아무것도 없게 비워요. 비운 글자의 정답도 그림이 기억해요.</p><span class="how">그림을 누르고 빠른 막대 → 글자 가리기 → 아무것도 없이</span></li>
+    <li data-v="v13"><span class="tag v13">1.3</span><b><span class="ask">요청 반영</span>원 · 도넛 그래프의 (가), (나) 자리</b><p>이름을 위나 아래로 옮겨요. 도넛은 가운데에도 둘 수 있어요.</p><span class="how">속성 창 → 이름 자리</span></li>
+    <li data-v="v13"><span class="tag v13">1.3</span><b><span class="ask">요청 반영</span>「비중」 글씨 숨기기</b><p>원 · 도넛 그래프에 붙는 「비중」 같은 이름을 없애요.</p><span class="how">속성 창 → 이름 자리 → 숨기기</span></li>
+    <li data-v="v13"><span class="tag v13">1.3</span><b><span class="ask">요청 반영</span>범례를 따로 꺼내기</b><p>꺼낸 범례가 제목과 겹치거나 화면 밖으로 나가지 않고, 그래프 위쪽에 폭을 맞춰 놓여요.</p><span class="how">속성 창 → 범례를 따로 꺼내기</span></li>
+    <li data-v="v13"><span class="tag v13">1.3</span><b>바로잡음: 음수가 든 막대그래프</b><p>누적 막대가 음수를 더하는 것처럼 위로 쌓던 것을 0 기준선 아래로 그려요. 눈금도 0을 지나요. <b>「국내 총생산의 지출 구성」 누적 막대와 띠그래프를 쓰셨다면 새로 넣어 주세요.</b></p></li>
+    <li data-v="v13"><span class="tag v13">1.3</span><b>바로잡음: 도넛 그래프 3장</b><p>「주로 이용하는 뉴스 매체」와 영어의 통학 수단 · 관광객 그래프가 항목마다 원을 따로 그려 모두 100%처럼 보였어요. 이제 한 원을 비율대로 나눠요. <b>전에 쓰신 그림은 새로 넣어 주세요.</b></p></li>
+    <li data-v="v13"><span class="tag v13">1.3</span><b>바로잡음: 읽기 어렵던 그래프</b><p>원그래프의 작은 조각 숫자를 바깥에 쓰고, 검은 칸의 숫자는 흰 글자로, 겹치던 긴 이름은 두 줄이나 기울여서 써요. 방사형은 점 모양으로 구별하고, 산점도는 음수까지 그려요.</p></li>
+    <li data-v="v13"><span class="tag v13">1.3</span><b>막대 · 꺾은선 함께</b><p>왼쪽 축은 막대, 오른쪽 축은 꺾은선으로 써요. 인구와 증가율 같은 자료에 알맞아요.</p><span class="how">통계 그래프의 속성 창 → 종류</span></li>
+    <li data-v="v13"><span class="tag v13">1.3</span><b>물결선 · 숫자 모양</b><p>값이 모두 클 때 세로축 아래쪽을 물결선으로 줄여요. 천 단위 쉼표, 소수 자리, 값 뒤 단위도 정해요.</p><span class="how">통계 그래프의 속성 창</span></li>
+    <li data-v="v13"><span class="tag v13">1.3</span><b>무늬 눌러 고르기 · 범례 자리</b><p>항목을 누르고 무늬를 누르면 바뀌어요. 범례는 위 · 아래 · 오른쪽에 놓아요.</p><span class="how">통계 그래프의 속성 창</span></li>
+    <li data-v="v13"><span class="tag v13">1.3</span><b>과학도 단원으로 고르기</b><p>물리 · 화학 · 생명과학 · 지구과학 그림을 학교급과 단원으로 모아 봐요.</p><span class="how">왼쪽 과학 그림 칸 위쪽 → 학교급 · 단원</span></li>
+    <li data-v="v13"><span class="tag v13">1.3</span><b>새 사용 설명서</b><p>화면 사진을 모두 새로 찍고 「시험지에 맞게 다듬기」 장을 더했어요.</p><span class="how">draw.mathmckay.kr/guide</span></li>
+  </ul>
 
   <h2>1.2<small>12월 30일 · 시험지와 수업 자료에 넣기까지 쉽게</small></h2>
   <ul class="items">
@@ -351,8 +373,8 @@ footer { margin-top: 40px; color: var(--ink-2); font-size: 13px; border-top: 1px
   <p class="empty" id="none" hidden>이 판에서 바뀐 것이 이 갈래에는 없어요.</p>
 
   <footer>
-    파일: 격물 베타테스트 8.html · 치지 베타테스트 8.html · 격물치지(합본) 베타테스트 8.html — 온라인판 https://runedaeg.github.io/gyeokmulchiji/<br>
-    제작: 김홍겸(고천중) · 여광재(온양고) · 정리일 2026년 10월 28일
+    그림판 https://draw.mathmckay.kr<br>
+    제작: 김홍겸(고천중) · 여광재(온양고) · 정리일 2026년 12월 31일
   </footer>
 </div>
 <script>
@@ -361,17 +383,15 @@ footer { margin-top: 40px; color: var(--ink-2); font-size: 13px; border-top: 1px
   function show(v) {
     var n = 0;
     btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === v)); });
-    items.forEach(function (li) { var on = v === 'all' || li.dataset.v === v; li.hidden = !on; if (on) n++; });
+    items.forEach(function (li) { var on = v === 'all' || (v === 'ask' ? !!li.querySelector('.ask') : li.dataset.v === v); li.hidden = !on; if (on) n++; });
     document.querySelectorAll('.items').forEach(function (ul) {
       var any = Array.prototype.some.call(ul.children, function (li) { return !li.hidden; });
       ul.hidden = !any; for (var e = ul.previousElementSibling; e; e = e.tagName === 'H2' ? null : e.previousElementSibling) e.hidden = !any;
     });
     count.textContent = n + '가지';
-    try { localStorage.setItem('gmcj-log-v', v); } catch (e) {}
   }
   btns.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.v); }); });
-  var saved = 'all'; try { saved = localStorage.getItem('gmcj-log-v') || 'all'; } catch (e) {}
-  show(saved);
+  show('all'); // 고른 판을 기억하지 않는다: 다음에 왔을 때 새 판이 숨지 않게
 })();
 </script>
 </body>
