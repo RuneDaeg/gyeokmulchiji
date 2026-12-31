@@ -80,6 +80,7 @@ h2 small { font-weight: 400; color: var(--ink-2); font-size: 14px; margin-left: 
 footer { margin-top: 40px; color: var(--ink-2); font-size: 13px; border-top: 1px solid var(--line); padding-top: 16px; }
 @media (max-width: 520px) { header h1 { font-size: 23px; } .items li { grid-template-columns: 1fr; } .tag { grid-row: auto; justify-self: start; } .how { grid-column: 1; } }
 @media print { .filter { display: none; } body { background: #fff; } }
+.tag.v14 { background: #7a3f9c; }
 .tag.v13 { background: #0f6b5c; }
 .tag.v12 { background: #b0341f; }
 .tag.v11 { background: #1f5fa8; }
@@ -90,17 +91,18 @@ footer { margin-top: 40px; color: var(--ink-2); font-size: 13px; border-top: 1px
 <div class="wrap">
   <header>
     <h1>격물치지 업데이트 정리</h1>
-    <p>베타테스트 1판(2026년 10월 14일)부터 1.3(12월 31일)까지 바뀐 점 · 새 판이 맨 앞에 나와요</p>
+    <p>베타테스트 1판(2026년 10월 14일)부터 1.4(12월 31일)까지 바뀐 점 · 새 판이 맨 앞에 나와요</p>
   </header>
 
   <section class="stats" aria-label="한눈에">
-    <div class="stat"><span>가장 새 판 (12월 31일)</span><b>1.3.0</b><span class="up">선생님 요청 반영 5가지 · 그래프 바로잡기</span></div>
-    <div class="stat"><span>그림 틀 (합본)</span><b>43,404개</b><span class="up">1.0.9 13,063개 → +30,341개</span></div>
+    <div class="stat"><span>가장 새 판 (12월 31일)</span><b>1.4.0</b><span class="up">사회·역사 단원 고르기 · 연표와 지도 바로잡기</span></div>
+    <div class="stat"><span>그림 틀 (합본)</span><b>43,406개</b><span class="up">1.0.9 13,063개 → +30,343개</span></div>
     <div class="stat"><span>과목</span><b>+ 3 갈래</b><span>국어 · 영어 · 제2외국어 9개 언어</span></div>
-    <div class="stat"><span>격물판 · 치지판</span><b>19,878 · 23,885개</b><span>판마다 자기 과목 그림만</span></div>
+    <div class="stat"><span>격물판 · 치지판</span><b>19,878 · 23,887개</b><span>판마다 자기 과목 그림만</span></div>
   </section>
 
   <ul class="timeline" aria-label="판 흐름 (새 판부터)">
+    <li><strong>1.4</strong>12월 31일 · 사회와 역사도 단원으로 고르기, 연표·지도 바로잡기, 값으로 칠하는 지도, 여러 나라 연표, 표 줄 바꿈</li>
     <li><strong>1.3</strong>12월 31일 · 선생님 요청 반영 5가지, 틀린 그래프 바로잡기, 막대·꺾은선 함께, 과학도 단원으로 고르기, 새 사용 설명서</li>
     <li><strong>1.2</strong>12월 30일 · 문제판과 정답판, 숫자 세트, 돋보기, 단원으로 고르기, 파워포인트, 한글에서 틀리게 칠해지던 것 고침</li>
     <li><strong>1.1</strong>12월 28일 · 그림 3만 장 추가(모두 43,404장), 묶어 보기, 다른 이름으로 찾기 (1.1.1: 다시 켤 때 멈추던 것 고침)</li>
@@ -127,6 +129,7 @@ footer { margin-top: 40px; color: var(--ink-2); font-size: 13px; border-top: 1px
   <nav class="filter" aria-label="판 고르기">
     <button type="button" data-v="all" aria-pressed="true">전체</button>
     <button type="button" data-v="ask" aria-pressed="false">요청 반영</button>
+    <button type="button" data-v="v14" aria-pressed="false">1.4에서</button>
     <button type="button" data-v="v13" aria-pressed="false">1.3에서</button>
     <button type="button" data-v="v12" aria-pressed="false">1.2에서</button>
     <button type="button" data-v="v11" aria-pressed="false">1.1에서</button>
@@ -149,6 +152,20 @@ footer { margin-top: 40px; color: var(--ink-2); font-size: 13px; border-top: 1px
     <button type="button" data-v="v2" aria-pressed="false">베타 2에서</button>
     <span class="count" id="count"></span>
   </nav>
+
+  <h2>1.4<small>12월 31일 · 사회와 역사 단원 고르기 · 연표와 지도</small></h2>
+  <ul class="items">
+    <li data-v="v14"><span class="tag v14">1.4</span><b>바로잡음: 「연도에 비례」 연표</b><p>「기원전」이나 「1919.3」 같은 달이 있으면 간격이 틀리게 그려지던 것을 고쳤어요. 달까지 셈해서 놓아요. <b>전에 쓰신 연표는 확인하고 새로 넣어 주세요.</b></p><span class="how">연표의 속성 창 → 연도에 비례</span></li>
+    <li data-v="v14"><span class="tag v14">1.4</span><b>바로잡음: 겹치는 글자와 가려진 점</b><p>연표에서 이웃한 사건 글이 겹치거나, 지도에서 점이 도시 이름에 가려 안 보이던 것을 고쳤어요. <b>전에 쓰신 연표와 지도는 확인해 주세요.</b></p></li>
+    <li data-v="v14"><span class="tag v14">1.4</span><b>바로잡음: 연표의 좁은 구간 · 지도 이름 · 등고선 · 균형점</b><p>연표의 좁은 구간에서 (가), (나)가 겹치던 것, 세로 연표의 좁은 칸, 나라 이름이 축척과 겹치던 것, 가려지던 등고선 숫자, 수요 곡선에 걸리던 균형점 E를 고쳤어요.</p></li>
+    <li data-v="v14"><span class="tag v14">1.4</span><b>사회와 역사도 단원으로 고르기</b><p>지리, 경제, 정치와 법, 사회·문화, 한국사, 동아시아사, 세계사 그림을 학년과 단원으로 모아 봐요.</p><span class="how">왼쪽 그림 칸 위쪽 → 학년 · 단원</span></li>
+    <li data-v="v14"><span class="tag v14">1.4</span><b>값으로 칠하는 지도</b><p>엑셀에서 지역과 값 두 칸을 복사해 붙여 넣으면 색과 범례가 저절로 생겨요.</p><span class="how">지리 → 「값을 넣으면 저절로 칠하기」 → 속성 창의 「값으로 칠하기」</span></li>
+    <li data-v="v14"><span class="tag v14">1.4</span><b>여러 나라 연표</b><p>한국, 중국, 일본처럼 나라마다 한 줄씩 나란히 놓고 견줘요.</p><span class="how">세계사 → 「비교 연표」, 또는 연표의 속성 창 → 나라 줄 더하기</span></li>
+    <li data-v="v14"><span class="tag v14">1.4</span><b>표의 줄 바꿈</b><p>열을 좁히면 칸 안의 긴 글이 저절로 다음 줄로 넘어가요.</p><span class="how">표를 고르고 열 경계 끌기</span></li>
+    <li data-v="v14"><span class="tag v14">1.4</span><b>고른 그림을 바로 학습지로</b><p>그림을 여러 개 골라 한 번에 학습지로 보내요.</p><span class="how">여러 개 골라 넣기 → 학습지로</span></li>
+    <li data-v="v14"><span class="tag v14">1.4</span><b>단원 이름 · 성취기준 번호로 찾기</b><p>「환율」 같은 단원 이름이나 「12경제04-03」 같은 번호로 그림을 찾아요. 수학, 과학, 사회, 역사에서 돼요.</p><span class="how">찾기 (Ctrl+K)</span></li>
+    <li data-v="v14"><span class="tag v14">1.4</span><b>사용 설명서</b><p>새 기능과 새 화면 사진을 넣었어요.</p><span class="how">draw.mathmckay.kr/guide</span></li>
+  </ul>
 
   <h2>1.3<small>12월 31일 · 선생님 요청 반영 · 그래프 바로잡기</small></h2>
   <p class="thanks">「요청 반영」 다섯 가지는 지리 선생님께서 보내 주신 의견으로 나아졌어요. 소중한 의견 고맙습니다!</p>
