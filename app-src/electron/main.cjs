@@ -4,7 +4,7 @@
 //   늘 같은 주소(app://gyeokmul/)로 열어서 그림·보관함·학습지(브라우저 저장 칸)는 판이 바뀌어도 그대로다
 //   새 판이 열리다 멈추면(90초 안에 앱이 서지 않으면) 그 판을 '나쁜 판'으로 적고 앞 판으로 다시 연다
 // · 새 판(껍데기): 설치판은 electron-updater가 설치 파일을 뒤에서 받아 두었다가 앱을 닫을 때 조용히 설치. 바로실행판은 하지 않는다
-const { app, BrowserWindow, Menu, shell, ipcMain, net, protocol } = require('electron');
+const { app, BrowserWindow, Menu, shell, ipcMain, net, protocol, dialog } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const { pathToFileURL } = require('url');
@@ -81,7 +81,7 @@ async function checkContent() {
 ipcMain.handle('upd:check', () => { if (!checking) checking = checkContent().finally(() => { checking = null; }); return checking; });
 ipcMain.on('upd:booted', () => { const s = readState(); if (s.trying) { s.trying = ''; writeState(s); log('새 판 섬 ' + (current && current.ver)); } });
 ipcMain.on('upd:restart', () => { log('새 판으로 다시 켜기'); app.relaunch(); app.exit(0); });
-ipcMain.on('app:info', (e) => { e.returnValue = { shell: app.getVersion(), content: current ? current.ver : '', platform: process.platform, portable: !!process.env.PORTABLE_EXECUTABLE_FILE }; });
+ipcMain.on('app:info', (e) => { e.returnValue = { shell: app.getVersion(), content: current ? current.ver : '', platform: process.platform, portable: !!process.env.PORTABLE_EXECUTABLE_FILE, noAutoApply: !!process.env.JAKDO_NO_AUTO_APPLY }; });
 
 // 켤 때 껍데기가 스스로도 확인 (2026-11-10 사용자 "다시 시작할 때 업데이트 설치"): 그림 화면이 서지 못해도 새 판을 받아 두게
 // 사용법 칸의 "새 판 저절로 확인"을 끈 사람은 건너뛴다 (화면의 저장 칸을 읽는다)
@@ -161,6 +161,11 @@ function createWindow() {
     const done = () => { if (!win.isDestroyed()) win.close(); };
     win.webContents.executeJavaScript('!!(window.J && window.J.E)').then((ok) => { if (ok) { const s = readState(); s.trying = ''; writeState(s); log('닫기 전 확인: 새 판 섬 ' + current.ver); } }).catch(() => {}).finally(done);
     setTimeout(done, 1500);
+  });
+  // 시험지를 고치는 중에 닫으면 묻는다. 이 처리가 없으면 앱이 아무 말 없이 닫히지 않는다 (2.0)
+  win.webContents.on('will-prevent-unload', (e) => {
+    const n = dialog.showMessageBoxSync(win, { type: 'question', title: '격물치지', message: '고치던 내용을 아직 보관하지 못했어요', detail: '몇 초 기다리면 저절로 보관돼요. 지금 닫을까요?', buttons: ['더 고치기', '그냥 닫기'], defaultId: 0, cancelId: 0, noLink: true });
+    if (n === 1) e.preventDefault();
   });
   win.webContents.on('did-finish-load', () => watchBoot());
   win.webContents.on('render-process-gone', (e, d) => log('화면 멈춤 ' + JSON.stringify(d)));

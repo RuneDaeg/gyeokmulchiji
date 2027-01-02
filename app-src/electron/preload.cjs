@@ -6,6 +6,7 @@ contextBridge.exposeInMainWorld('jakdoApp', {
   shellVersion: info.shell,
   platform: info.platform, // 'win32' | 'darwin' (2026-11-10)
   portable: info.portable, // 윈도우 바로실행판이면 true — 껍데기를 스스로 바꾸지 못한다
+  noAutoApply: info.noAutoApply, // 검사할 때 켜자마자 다시 켜지 않게 (JAKDO_NO_AUTO_APPLY)
   update: {
     check: () => ipcRenderer.invoke('upd:check'),
     restart: () => ipcRenderer.send('upd:restart'),
