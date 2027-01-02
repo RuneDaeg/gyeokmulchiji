@@ -80,6 +80,7 @@ h2 small { font-weight: 400; color: var(--ink-2); font-size: 14px; margin-left: 
 footer { margin-top: 40px; color: var(--ink-2); font-size: 13px; border-top: 1px solid var(--line); padding-top: 16px; }
 @media (max-width: 520px) { header h1 { font-size: 23px; } .items li { grid-template-columns: 1fr; } .tag { grid-row: auto; justify-self: start; } .how { grid-column: 1; } }
 @media print { .filter { display: none; } body { background: #fff; } }
+.tag.v22 { background: #7a2e6e; }
 .tag.v20 { background: #1b3a8f; }
 .tag.v14 { background: #7a3f9c; }
 .tag.v13 { background: #0f6b5c; }
@@ -92,17 +93,18 @@ footer { margin-top: 40px; color: var(--ink-2); font-size: 13px; border-top: 1px
 <div class="wrap">
   <header>
     <h1>격물치지 업데이트 정리</h1>
-    <p>베타테스트 1판(2026년 10월 14일)부터 2.0(2027년 1월 2일)까지 바뀐 점 · 새 판이 맨 앞에 나와요</p>
+    <p>베타테스트 1판(2026년 10월 14일)부터 2.2(2027년 1월 2일)까지 바뀐 점 · 새 판이 맨 앞에 나와요</p>
   </header>
 
   <section class="stats" aria-label="한눈에">
-    <div class="stat"><span>가장 새 판 (2027년 1월 2일)</span><b>2.0.0</b><span class="up">시험지 세트 · 한글처럼 편집</span></div>
-    <div class="stat"><span>그림 틀 (합본)</span><b>65,005개</b><span class="up">1.4 43,406개 → +21,599개</span></div>
+    <div class="stat"><span>가장 새 판 (2027년 1월 2일)</span><b>2.2.0</b><span class="up">글·사진으로 만들기 · 수업 자료 · 수행평가</span></div>
+    <div class="stat"><span>그림 틀 (합본)</span><b>65,437개</b><span class="up">2.0 65,005개 → +432개</span></div>
     <div class="stat"><span>과목</span><b>+ 3 갈래</b><span>국어 · 영어 · 제2외국어 9개 언어</span></div>
-    <div class="stat"><span>격물판 · 치지판</span><b>28,906 · 36,458개</b><span>판마다 자기 과목 그림만</span></div>
+    <div class="stat"><span>격물판 · 치지판</span><b>29,338 · 36,458개</b><span>판마다 자기 과목 그림만</span></div>
   </section>
 
   <ul class="timeline" aria-label="판 흐름 (새 판부터)">
+    <li><strong>2.2</strong>2027년 1월 2일 · 글·사진으로 만들기, 글쓰기 도우미, 시험 앞뒤의 일, 수행평가, 수업 자료, 더 안전한 저장</li>
     <li><strong>2.0</strong>2027년 1월 2일 · 시험지 세트, 한글처럼 편집, 우리 학교 양식, 다시 쓰기, 출제와 인쇄, 그림 21,599장 추가</li>
     <li><strong>1.4</strong>12월 31일 · 사회와 역사도 단원으로 고르기, 연표·지도 바로잡기, 값으로 칠하는 지도, 여러 나라 연표, 표 줄 바꿈</li>
     <li><strong>1.3</strong>12월 31일 · 선생님 요청 반영 5가지, 틀린 그래프 바로잡기, 막대·꺾은선 함께, 과학도 단원으로 고르기, 새 사용 설명서</li>
@@ -131,6 +133,7 @@ footer { margin-top: 40px; color: var(--ink-2); font-size: 13px; border-top: 1px
   <nav class="filter" aria-label="판 고르기">
     <button type="button" data-v="all" aria-pressed="true">전체</button>
     <button type="button" data-v="ask" aria-pressed="false">요청 반영</button>
+    <button type="button" data-v="v22" aria-pressed="false">2.2에서</button>
     <button type="button" data-v="v20" aria-pressed="false">2.0에서</button>
     <button type="button" data-v="v14" aria-pressed="false">1.4에서</button>
     <button type="button" data-v="v13" aria-pressed="false">1.3에서</button>
@@ -156,6 +159,26 @@ footer { margin-top: 40px; color: var(--ink-2); font-size: 13px; border-top: 1px
     <span class="count" id="count"></span>
   </nav>
 
+  <h2>2.2<small>2027년 1월 2일 · 글·사진으로 만들기 · 수업 자료 · 수행평가</small></h2>
+  <ul class="items">
+    <li data-v="v22"><span class="tag v22">2.2</span><b>더 안전한 학습지 저장</b><p>사진이 많아도 저장되고, 창을 두 개 열어도 한쪽이 지워지지 않아요. 300개까지 보관하고, 지운 학습지는 30일 안에 되살려요.</p><span class="how">학습지 → 목록</span></li>
+    <li data-v="v22"><span class="tag v22">2.2</span><b>글·사진으로 만들기</b><p>글을 적으면 개념 지도, 순서도, 색칠한 지도, 악보가 돼요. 비스듬한 사진을 펴고, 그래프 사진에서 값을 읽어 표와 새 그래프로 만들어요.</p><span class="how">그림판 아래 막대 → 글·사진으로 만들기</span></li>
+    <li data-v="v22"><span class="tag v22">2.2</span><b>글쓰기 도우미</b><p>자주 쓰는 말을 첫 글자로 찾아 넣고, 문제 순서를 바꾸면 글 속의 문항과 그림 번호도 바뀌어요. 낱말 뜻을 한꺼번에 달고, 한자 900자의 뜻과 소리를 넣어요.</p><span class="how">학습지 꾸미기 줄 → 글쓰기</span></li>
+    <li data-v="v22"><span class="tag v22">2.2</span><b>시험 앞뒤의 일</b><p>예상 평균과 분할 점수, 시험 뒤 문항 분석, 서답형 답안지, 분류표와 정답표 엑셀, 학교 양식 채우기.</p><span class="how">학습지 → 출제와 인쇄</span></li>
+    <li data-v="v22"><span class="tag v22">2.2</span><b>숫자와 정답</b><p>정답 검산, 숫자만 다른 세트, 정답 번호 고르게 흩기, 정답만 긴 보기 찾기.</p><span class="how">학습지 → 출제와 인쇄</span></li>
+    <li data-v="v22"><span class="tag v22">2.2</span><b>시험지 다듬기</b><p>문제 순서 배열, 말과 기호 통일, 시험 시간 어림, 출제 근거와 시험 범위, 그림과 지문의 출처 목록.</p><span class="how">학습지 → 출제와 인쇄</span></li>
+    <li data-v="v22"><span class="tag v22">2.2</span><b>여러 선생님과 함께</b><p>동료 선생님의 문제 파일을 한꺼번에 모으고, 검토 의견을 문제별로 모아요.</p><span class="how">학습지 → 출제와 인쇄</span></li>
+    <li data-v="v22"><span class="tag v22">2.2</span><b>수행평가</b><p>채점 기준표의 점수 합을 점검하고, 정한 점수만 들어가는 엑셀 채점표를 만들어요.</p><span class="how">학습지 → 출제와 인쇄</span></li>
+    <li data-v="v22"><span class="tag v22">2.2</span><b>수업 자료</b><p>낱말 카드, 십자말풀이, 빙고판, 이름이 찍힌 학습지, 파워포인트, 차시 계획표. 번역을 붙인 학습지는 내 AI 키로 만들어요.</p><span class="how">학습지 → 출제와 인쇄</span></li>
+    <li data-v="v22"><span class="tag v22">2.2</span><b>PDF에서 문제 가져오기</b><p>PDF 시험지를 문제별로 나누어 가져와요. 분수나 근호처럼 깨지기 쉬운 곳은 그림으로 오려 와요.</p><span class="how">학습지 → 다시 쓰기</span></li>
+    <li data-v="v22"><span class="tag v22">2.2</span><b>한글처럼 편집에서 학습지로</b><p>편집기에서 고친 글을 학습지 문제로 되돌려 넣어요. 바뀐 문제만 고를 수 있어요.</p><span class="how">한글처럼 편집 → 학습지로 가져오기</span></li>
+    <li data-v="v22"><span class="tag v22">2.2</span><b>과목 도구</b><p>표와 그래프와 대푯값, 회로, 힘의 합력, 반응식, 가계도 점검, 지문 줄 번호와 ㉠ 밑줄, 영어 낱말 뜻, 글의 순서 문제.</p><span class="how">무엇이든 찾기(Ctrl+K), 꾸미기 줄 → 지문</span></li>
+    <li data-v="v22"><span class="tag v22">2.2</span><b>교실 화면</b><p>반마다 판서를 이어 쓰고, 빨간 점(L)과 검은 화면(B)을 써요.</p><span class="how">발표</span></li>
+    <li data-v="v22"><span class="tag v22">2.2</span><b>크게 뽑기와 답 자리</b><p>그림을 A4 여러 장에 나눠 크게 뽑고, 답 쓰는 자리에 원고지와 좌표평면을 넣어요.</p><span class="how">내보내기, 문제 틀</span></li>
+    <li data-v="v22"><span class="tag v22">2.2</span><b>국어와 윤리 단원, 수학 그림 432장</b><p>국어와 윤리 그림도 단원으로 고르고, 적었던 수학 단원에 그림을 더해 모두 65,437장이에요.</p></li>
+    <li data-v="v22"><span class="tag v22">2.2</span><b>새 이름</b><p>「수준별 학습지 세트」와 「선생님용 세트」로 이름을 바꿨어요.</p></li>
+  </ul>
+
   <h2>2.0<small>2027년 1월 2일 · 시험지 세트 · 한글처럼 편집</small></h2>
   <ul class="items">
     <li data-v="v20"><span class="tag v20">2.0</span><b>시험지 세트를 앱에서 끝까지</b><p>문항 수와 배점을 맞추고, 글과 보기를 고치고, 한글 파일로 저장하거나 인쇄해요.</p><span class="how">첫 화면 → 시험지 세트</span></li>
@@ -163,7 +186,7 @@ footer { margin-top: 40px; color: var(--ink-2); font-size: 13px; border-top: 1px
     <li data-v="v20"><span class="tag v20">2.0</span><b>한글처럼 편집</b><p>학습지와 시험지를 한글과 비슷한 화면에서 글, 표, 글꼴까지 고쳐요. 여기서 고친 것은 그 문서에만 남으니 문제를 다 맞춘 뒤 마지막에 쓰세요.</p><span class="how">학습지 꾸미기 줄 맨 앞 → 한글처럼 편집</span></li>
     <li data-v="v20"><span class="tag v20">2.0</span><b>그림을 보내고 거기서 고치기</b><p>그림을 학습지나 시험지로 보내고, [그림 고치기]를 누르면 그림판에서 고쳐 제자리로 돌아가요. 다른 문서에서 가져온 그림도 고쳐요.</p></li>
     <li data-v="v20"><span class="tag v20">2.0</span><b>다시 쓰기</b><p>한글이나 워드 시험지를 문제별로 나누어 가져오고, 문제를 모아 두고, 지난 시험과 겹치는 문제를 찾아요. 지난 판으로 되돌릴 수도 있어요.</p><span class="how">학습지 → 다시 쓰기</span></li>
-    <li data-v="v20"><span class="tag v20">2.0</span><b>출제와 인쇄</b><p>단원별 출제 계획, 검토본, 쪽 수 맞추기, 수준별 세 벌, 선생님용 한 벌, A형과 B형 번호표, 정정 안내문, 암호 건 한글 파일을 만들어요.</p><span class="how">학습지 → 출제와 인쇄</span></li>
+    <li data-v="v20"><span class="tag v20">2.0</span><b>출제와 인쇄</b><p>단원별 출제 계획, 검토본, 쪽 수 맞추기, 수준별 학습지 세트, 선생님용 세트, A형과 B형 번호표, 정정 안내문, 암호 건 한글 파일을 만들어요.</p><span class="how">학습지 → 출제와 인쇄</span></li>
     <li data-v="v20"><span class="tag v20">2.0</span><b>꾸미기 줄</b><p>글자색, 형광펜, 첨자, 문단 맞춤, 글머리 기호, 문자표, 찾아 바꾸기와 더 많은 글꼴과 크기를 써요.</p></li>
     <li data-v="v20"><span class="tag v20">2.0</span><b>보기 칸에도 수식</b><p>보기에 수식을 넣고, 한글 수식 글꼴로 나와요.</p></li>
     <li data-v="v20"><span class="tag v20">2.0</span><b>그림 21,599장 추가</b><p>사회·역사·윤리, 과학, 수학, 국어, 영어, 제2외국어, 한문을 더해 모두 65,005장이에요. 통계 그림에는 「가상 자료」라고 적었어요.</p></li>

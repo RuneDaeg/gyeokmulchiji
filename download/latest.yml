@@ -1,8 +1,8 @@
-version: 2.0.0
+version: 2.2.0
 files:
-  - url: https://github.com/RuneDaeg/gyeokmulchiji/releases/download/v2.0.0/Gyeokmulchiji-Setup.exe
-    sha512: LJN2MT8X1MbpOqu7U+yrQH/6onvXhAA5e9/rilppgGLU0E5uugdtEgh1IhMGk6/wa7E50e0qkRR4Tjo/3Trwmg==
-    size: 120412584
-path: https://github.com/RuneDaeg/gyeokmulchiji/releases/download/v2.0.0/Gyeokmulchiji-Setup.exe
-sha512: LJN2MT8X1MbpOqu7U+yrQH/6onvXhAA5e9/rilppgGLU0E5uugdtEgh1IhMGk6/wa7E50e0qkRR4Tjo/3Trwmg==
-releaseDate: '2027-01-02T01:20:48.488Z'
+  - url: https://github.com/RuneDaeg/gyeokmulchiji/releases/download/v2.2.0/Gyeokmulchiji-Setup.exe
+    sha512: L8kn4iRSNe4va72hoegT2pzkW22q+oalUTUcWVfLvqTcgBnWDqT71e/PP8Mb2Zyy8LwmBz454fbrPv8J6lb6nQ==
+    size: 122342014
+path: https://github.com/RuneDaeg/gyeokmulchiji/releases/download/v2.2.0/Gyeokmulchiji-Setup.exe
+sha512: L8kn4iRSNe4va72hoegT2pzkW22q+oalUTUcWVfLvqTcgBnWDqT71e/PP8Mb2Zyy8LwmBz454fbrPv8J6lb6nQ==
+releaseDate: '2027-01-02T09:04:41.506Z'
